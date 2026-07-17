@@ -1,10 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "daforgebiohacking",
-  "main": "src/worker.js",
+  "main": "_worker.js",
   "compatibility_date": "2026-07-17",
   "assets": {
-    "directory": "./public",
+    "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/*"
