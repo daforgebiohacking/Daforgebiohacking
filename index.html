@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080a09" />
+  <meta name="description" content="DaForge Biohacking research compound catalogue and order request form." />
+  <title>DaForge Biohacking | Research Compound Catalogue</title>
+
+  <style>
+    :root {
+      --bg: #070908;
+      --surface: #101411;
+      --surface-2: #151b17;
+      --line: rgba(255,255,255,.09);
+      --text: #f4f6f3;
+      --muted: #a7b0a9;
+      --orange: #ff6a00;
+      --orange-2: #ff9d2e;
+      --green: #a8d600;
+      --green-2: #d1f154;
+      --danger: #ffcf6b;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 20px;
+      --max: 1220px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 5%, rgba(255,106,0,.12), transparent 26rem),
+        radial-gradient(circle at 85% 16%, rgba(168,214,0,.09), transparent 28rem),
+        linear-gradient(180deg, #070908 0%, #0a0d0b 45%, #070908 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    a { color: inherit; }
+
+    button, input, select, textarea { font: inherit; }
+
+    .shell {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(7,9,8,.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: .03em;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 0 28px rgba(255,106,0,.16);
+    }
+
+    .brand span {
+      display: grid;
+      line-height: 1;
+    }
+
+    .brand strong {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+    }
+
+    .brand small {
+      margin-top: 5px;
+      color: var(--green);
+      font-size: .72rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .nav-links a {
+      padding: 10px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      outline: none;
+    }
+
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: #151308;
+      background: var(--green);
+      font-weight: 900;
+      font-size: .88rem;
+      cursor: pointer;
+      border: 0;
+    }
+
+    .hero {
+      padding: 72px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(168,214,0,.28);
+      border-radius: 999px;
+      color: var(--green-2);
+      background: rgba(168,214,0,.07);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 18px;
+      max-width: 780px;
+      font-size: clamp(2.65rem, 6vw, 5.6rem);
+      line-height: .94;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .forge-text {
+      background: linear-gradient(180deg, #fff8ee 0%, #ffb05a 45%, var(--orange) 72%, #8d2600 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 42px rgba(255,106,0,.16);
+    }
+
+    .lead {
+      max-width: 710px;
+      color: #c2c9c4;
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: .01em;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      cursor: pointer;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .button.primary {
+      color: #141006;
+      background: linear-gradient(135deg, var(--orange-2), var(--orange));
+      box-shadow: 0 12px 30px rgba(255,106,0,.2);
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+    }
+
+    .button.green {
+      color: #111508;
+      background: linear-gradient(135deg, var(--green-2), var(--green));
+      box-shadow: 0 12px 30px rgba(168,214,0,.18);
+    }
+
+    .hero-logo-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 470px;
+    }
+
+    .hero-logo-wrap::before {
+      content: "";
+      position: absolute;
+      width: 82%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(255,106,0,.20), transparent 58%),
+        conic-gradient(from 180deg, transparent, rgba(168,214,0,.12), transparent 35%, rgba(255,106,0,.16), transparent 70%);
+      filter: blur(8px);
+      animation: pulse 5s ease-in-out infinite;
+    }
+
+    .hero-logo {
+      position: relative;
+      width: min(100%, 460px);
+      border-radius: 28px;
+      filter: drop-shadow(0 35px 55px rgba(0,0,0,.55));
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(.96); opacity: .72; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+
+    .trust-strip {
+      margin: 22px 0 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .trust-item {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--green-2);
+    }
+
+    .trust-item span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.45;
+    }
+
+    section { padding: 58px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3.1rem);
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 610px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .pairings {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .pair-card {
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,106,0,.22);
+      background:
+        linear-gradient(145deg, rgba(255,106,0,.09), rgba(168,214,0,.035)),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .pair-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .pair-card p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+    .controls {
+      position: sticky;
+      top: 82px;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(220px,1fr) auto;
+      gap: 14px;
+      padding: 14px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(10,13,11,.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.28);
+    }
+
+    .search {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #0a0d0b;
+      color: var(--text);
+      padding: 0 14px;
+    }
+
+    .search:focus {
+      outline: 2px solid rgba(168,214,0,.36);
+      border-color: rgba(168,214,0,.4);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .filter {
+      min-height: 42px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter:hover,
+    .filter.active {
+      color: #151308;
+      border-color: var(--green);
+      background: var(--green);
+    }
+
+    .catalogue {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .compound {
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      min-height: 365px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.035), transparent 34%),
+        var(--surface);
+      box-shadow: 0 14px 45px rgba(0,0,0,.26);
+      transition: transform .18s ease, border-color .18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .compound:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,106,0,.32);
+    }
+
+    .compound::after {
+      content: "";
+      position: absolute;
+      inset: auto -35px -55px auto;
+      width: 150px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(168,214,0,.10), transparent 67%);
+      pointer-events: none;
+    }
+
+    .compound-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .compound h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
+
+    .dose {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 700;
+    }
+
+    .price {
+      flex: 0 0 auto;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255,106,0,.12);
+      border: 1px solid rgba(255,106,0,.25);
+      color: #ffbb78;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .price.pending {
+      color: var(--danger);
+      background: rgba(255,207,107,.08);
+      border-color: rgba(255,207,107,.22);
+    }
+
+    .category {
+      display: inline-flex;
+      width: fit-content;
+      margin-top: 15px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(168,214,0,.08);
+      color: var(--green-2);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .compound p {
+      margin: 15px 0 0;
+      color: #b8c0ba;
+      line-height: 1.58;
+      font-size: .92rem;
+    }
+
+    .diluent {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.45;
+    }
+
+    .diluent strong { color: var(--text); }
+    .caution { color: #ffd88d; }
+
+    .order-row {
+      margin-top: auto;
+      padding-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .qty-wrap label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .qty-select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #090c0a;
+      color: var(--text);
+      padding: 0 10px;
+    }
+
+    .line-total {
+      min-width: 86px;
+      min-height: 42px;
+      padding: 0 10px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      border: 1px solid rgba(168,214,0,.22);
+      background: rgba(168,214,0,.07);
+      color: var(--green-2);
+      font-weight: 900;
+    }
+
+    .checkout-bar {
+      position: sticky;
+      bottom: 16px;
+      z-index: 16;
+      margin-top: 26px;
+      padding: 16px;
+      border: 1px solid rgba(255,106,0,.28);
+      border-radius: 18px;
+      background: rgba(13,16,14,.95);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 45px rgba(0,0,0,.5);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .checkout-total {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .checkout-total strong {
+      font-size: 1.4rem;
+      color: var(--orange-2);
+    }
+
+    .checkout-total span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .notice {
+      padding: 24px;
+      border: 1px solid rgba(255,207,107,.24);
+      border-radius: var(--radius);
+      background: rgba(255,207,107,.055);
+    }
+
+    .notice h3 { margin: 0 0 10px; color: #ffe0a5; }
+    .notice p { margin: 0; color: #c7c0b3; line-height: 1.72; }
+
+    footer {
+      padding: 34px 0 46px;
+      color: #7f8981;
+      border-top: 1px solid var(--line);
+      font-size: .82rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 50px 20px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(100%, 780px);
+      max-height: min(92vh, 900px);
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #0d110e;
+      box-shadow: 0 30px 100px rgba(0,0,0,.75);
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(13,17,14,.96);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
+    .order-summary {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .summary-line {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .summary-line span { color: var(--muted); }
+    .summary-line strong { color: var(--text); }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255,106,0,.09);
+      border: 1px solid rgba(255,106,0,.22);
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #090c0a;
+      color: var(--text);
+      padding: 12px 13px;
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: 2px solid rgba(168,214,0,.32);
+      border-color: rgba(168,214,0,.4);
+    }
+
+    .modal-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(168,214,0,.08);
+      border: 1px solid rgba(168,214,0,.18);
+      color: #d8f07a;
+      display: none;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-logo-wrap { min-height: 360px; order: -1; }
+      .hero-logo { width: min(100%, 380px); }
+      .catalogue { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 720px) {
+      .nav { min-height: 66px; }
+      .brand span { display: none; }
+      .nav-links a { display: none; }
+      .hero { padding-top: 34px; }
+      .hero-logo-wrap { min-height: 285px; }
+      .trust-strip,
+      .pairings,
+      .catalogue { grid-template-columns: 1fr; }
+      .controls { position: static; grid-template-columns: 1fr; }
+      .filters { justify-content: flex-start; }
+      .compound { min-height: auto; }
+      .checkout-bar { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .summary-line { grid-template-columns: 1fr auto; }
+      .summary-line .summary-price { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="DaForge Biohacking home">
+        <img src="logo.png" alt="DaForge Biohacking logo" />
+        <span>
+          <strong>DaForge</strong>
+          <small>Biohacking</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#pairings">Pairings</a>
+        <a href="#safety">Important notes</a>
+        <button class="cart-pill" id="headerCheckout" type="button">
+          Cart <span id="headerCartCount">0</span> • <span id="headerCartTotal">C$0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <span class="eyebrow">Forge your potential</span>
+          <h1>Precision research.<br><span class="forge-text">Forged differently.</span></h1>
+          <p class="lead">
+            Select quantities from 1–10, review the live total, then generate a customer order request with name,
+            phone and email details.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button primary" href="#catalogue">Build an order</a>
+            <a class="button secondary" href="#safety">Read important notes</a>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong>CAD pricing</strong>
+              <span>Simple whole-dollar reference prices.</span>
+            </div>
+            <div class="trust-item">
+              <strong>Live totals</strong>
+              <span>Quantity selection updates immediately.</span>
+            </div>
+            <div class="trust-item">
+              <strong>Order request</strong>
+              <span>Customer details and order summary in one form.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-logo-wrap">
+          <img class="hero-logo" src="logo.png" alt="Hammer forging a DNA helix on an anvil — DaForge Biohacking" />
+        </div>
+      </div>
+    </section>
+
+    <section id="pairings">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Common research pairings</span>
+            <h2>Complementary GH pathways</h2>
+          </div>
+          <p>
+            These pairings are frequently discussed because GHRH analogues and Ipamorelin act through different
+            growth-hormone release pathways. This is research context, not a universal recommendation.
+          </p>
+        </div>
+
+        <div class="pairings">
+          <article class="pair-card">
+            <h3>CJC-1295 No DAC + Ipamorelin</h3>
+            <p>
+              CJC-1295 No DAC supports the GHRH side of the GH axis, while Ipamorelin acts through the ghrelin receptor.
+              They are commonly paired to study complementary, pulsatile GH signalling.
+            </p>
+          </article>
+
+          <article class="pair-card">
+            <h3>Tesamorelin + Ipamorelin</h3>
+            <p>
+              Tesamorelin is a GHRH analogue, while Ipamorelin is a ghrelin-receptor agonist.
+              They are often discussed together because they stimulate the GH axis through complementary mechanisms.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogue">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Catalogue V2</span>
+            <h2>Select your quantities</h2>
+          </div>
+          <p>
+            Choose 1–10 for any priced item. Products marked “Price pending” cannot be added until a price is entered.
+          </p>
+        </div>
+
+        <div class="controls" aria-label="Catalogue controls">
+          <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="Search compounds, functions, categories..."
+            aria-label="Search catalogue"
+          />
+          <div id="filters" class="filters" aria-label="Filter catalogue by category"></div>
+        </div>
+
+        <div id="catalogueGrid" class="catalogue" aria-live="polite"></div>
+
+        <div class="checkout-bar">
+          <div class="checkout-total">
+            <strong id="cartTotal">C$0</strong>
+            <span><span id="cartUnits">0</span> total vial(s) selected across <span id="cartProducts">0</span> product(s)</span>
+          </div>
+          <button class="button green" id="checkoutButton" type="button">Checkout / Create Order Form</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="shell">
+        <div class="notice">
+          <h3>Important formulation and research-use notice</h3>
+          <p>
+            This webpage is a working price and product reference, not medical advice or validated reconstitution guidance.
+            Many listed compounds are experimental, investigational, unapproved, or supported primarily by preclinical data.
+            “Bac water” and “DMSO” are working catalogue notes only. The actual solvent, concentration, pH, sterility,
+            compatibility, storage and stability requirements must be verified against product-specific supplier documentation
+            and appropriate professional standards.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <span>© <span id="year"></span> DaForge Biohacking.</span>
+      <span>Research reference only • Prices shown in CAD</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="checkoutTitle">Order Request</h2>
+        <button class="icon-button" id="closeCheckout" type="button" aria-label="Close checkout">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="orderSummary" class="order-summary"></div>
+        <div class="summary-total">
+          <span>Order total</span>
+          <span id="modalTotal">C$0</span>
+        </div>
+
+        <form id="orderForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="customerName">Full name</label>
+              <input id="customerName" name="customerName" type="text" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="customerPhone">Phone</label>
+              <input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" required />
+            </div>
+
+            <div class="field">
+              <label for="customerEmail">Email</label>
+              <input id="customerEmail" name="customerEmail" type="email" autocomplete="email" required />
+            </div>
+
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field full">
+              <label for="customerNotes">Notes (optional)</label>
+              <textarea id="customerNotes" name="customerNotes" placeholder="Add delivery, availability or order notes..."></textarea>
+            </div>
+
+            <div class="field full">
+              <small style="color:var(--muted);line-height:1.5;">
+                Submitting this form sends your contact details and selected order directly to DaForge Biohacking by email.
+              </small>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button class="button secondary" id="copyOrderButton" type="button">Copy Order Summary</button>
+            <button class="button primary" type="submit">Submit Order Request</button>
+          </div>
+
+          <div class="status" id="statusMessage"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*
+      Direct website submission:
+      POSTs to the Cloudflare Pages Function at /api/submit-order.
+      The receiving inbox is configured server-side as daforgebiohacking@gmail.com.
+      The Resend API key is intentionally NOT stored in this public HTML file.
+    */
+
+    const compounds = [
+      { name:"Tesamorelin", size:"20 mg", price:60, category:"GH Axis", diluent:"Bac water — verify product-specific formulation", description:"GHRH analogue that stimulates natural growth-hormone and IGF-1 signalling. Commonly discussed with Ipamorelin because the two act through complementary GH-release pathways." },
+      { name:"CJC-1295 No DAC", size:"20 mg", price:60, category:"GH Axis", diluent:"Bac water — verify product-specific formulation", description:"Short-acting GHRH analogue intended to support pulsatile growth-hormone release. Commonly paired with Ipamorelin to study complementary GH-axis signalling." },
+      { name:"Ipamorelin", size:"10 mg", price:40, category:"GH Axis", diluent:"Bac water — verify product-specific formulation", description:"Ghrelin-receptor agonist and growth-hormone secretagogue studied for selective, pulsatile GH release. Commonly combined with CJC-1295 No DAC or Tesamorelin." },
+      { name:"Oxytocin", size:"10 mg", price:30, category:"Neuro / Sexual Health", diluent:"Bac water — verify product-specific formulation", description:"Neurohormone associated with bonding, attachment, social recognition, relaxation, stress regulation, sexual arousal and orgasmic response. Behavioural effects are context-dependent." },
+      { name:"KPV", size:"10 mg", price:30, category:"Inflammation / Gut", diluent:"Bac water — verify product-specific formulation", description:"Anti-inflammatory tripeptide studied for intestinal inflammation, colitis, mucosal healing, barrier support and inflammatory signalling." },
+      { name:"BPC-157", size:"10 mg", price:30, category:"Repair / Recovery", diluent:"Bac water — verify product-specific formulation", description:"Experimental peptide studied mainly in animals for gastrointestinal protection, inflammatory regulation and muscle, tendon or ligament repair." },
+      { name:"TB-500", size:"10 mg", price:30, category:"Repair / Recovery", diluent:"Bac water — verify product-specific formulation", description:"Thymosin-beta-4-related research compound studied for cell migration, angiogenesis, actin regulation and connective-tissue repair." },
+      { name:"GHK-Cu", size:"100 mg", price:50, category:"Repair / Skin", diluent:"Bac water — verify product-specific formulation", description:"Copper-binding peptide associated with collagen production, fibroblast activity, skin remodelling, wound repair and inflammatory regulation." },
+      { name:"DSIP", size:"10 mg", price:20, category:"Sleep / Neuro", diluent:"Bac water — verify product-specific formulation", description:"Delta sleep-inducing peptide studied for sleep onset, sleep quality, slow-wave sleep and stress regulation. Human findings remain limited and inconsistent." },
+      { name:"Thymosin Alpha-1", size:"10 mg", price:40, category:"Immune", diluent:"Bac water — verify product-specific formulation", description:"Immune-modulating peptide studied for T-cell activity, dendritic-cell signalling, innate immunity, infections, sepsis and adjunctive research." },
+      { name:"FOXO4-DRI", size:"10 mg", price:60, category:"Longevity / Senolytic", diluent:"Bac water — verify product-specific formulation", description:"Experimental senolytic intended to disrupt FOXO4–p53 survival signalling and trigger apoptosis in selected senescent cells. Research remains preclinical." },
+      { name:"ARA-290", size:"10 mg", price:20, category:"Nerve / Inflammation", diluent:"Bac water — verify product-specific formulation", description:"Tissue-protective and anti-inflammatory peptide studied for small-fibre neuropathy, neuropathic pain and metabolic nerve injury." },
+      { name:"SS-31 / Elamipretide", size:"10 mg", price:50, category:"Mitochondria", diluent:"Bac water — verify product-specific formulation", description:"Mitochondria-targeting peptide that interacts with cardiolipin and supports mitochondrial membrane structure, electron transport and cellular energy production." },
+      { name:"MOTS-c", size:"20 mg", price:60, category:"Mitochondria / Metabolic", diluent:"Bac water — verify product-specific formulation", description:"Mitochondrial-derived peptide studied for metabolic stress responses, glucose handling, insulin sensitivity and exercise adaptation." },
+      { name:"IGF-1 LR3", size:"1 mg", price:60, category:"Growth Factor", diluent:"Bac water — verify product-specific formulation", description:"Long-acting IGF-1 research analogue studied for growth-factor signalling, protein synthesis, cellular growth and tissue development." },
+      { name:"Retatrutide", size:"20 mg", price:40, category:"Metabolic", diluent:"Bac water — verify product-specific formulation", description:"Investigational GLP-1, GIP and glucagon triple-receptor agonist studied for appetite, weight reduction, glucose regulation and metabolic health." },
+      { name:"Retatrutide", size:"60 mg", price:80, category:"Metabolic", diluent:"Bac water — verify product-specific formulation", description:"Same investigational triple-receptor compound as the 20 mg listing, with three times the total vial content." },
+      { name:"5-Amino-1MQ", size:"50 mg", price:50, category:"Metabolic", diluent:"Solubility and formulation must be verified", description:"Small-molecule NNMT inhibitor, not a peptide. Studied for adipose metabolism, NAD-related pathways, energy expenditure and fat reduction, mainly in preclinical models." },
+      { name:"SLU-PP-332", size:"5 mg", price:null, category:"Mitochondria / Metabolic", diluent:"DMSO — use cautiously; do not assume Bac water compatibility", caution:true, description:"Experimental ERR agonist, not a peptide. Studied for mitochondrial activity, oxidative metabolism, fatty-acid use and exercise-mimetic effects in animals." },
+      { name:"PT-141 / Bremelanotide", size:"10 mg", price:20, category:"Sexual Health", diluent:"Bac water — verify product-specific formulation", description:"Melanocortin-receptor agonist acting on central sexual-desire and arousal pathways rather than directly increasing genital blood flow." },
+      { name:"NAD+", size:"1,000 mg", price:40, category:"Cellular Energy", diluent:"Bac water — verify formulation, pH and compatibility", description:"Essential cellular coenzyme involved in energy metabolism, redox reactions, DNA repair and cellular stress responses." },
+      { name:"PNC-27", size:"Size pending", price:null, category:"Oncology Research", diluent:"Bac water — verify formulation and compatibility", description:"Experimental p53-derived anticancer peptide designed to target membrane HDM-2 and disrupt selected cancer cells. Research remains preclinical." }
+    ];
+
+    const state = compounds.map(() => 0);
+    const grid = document.getElementById("catalogueGrid");
+    const searchInput = document.getElementById("search");
+    const filtersWrap = document.getElementById("filters");
+    const checkoutModal = document.getElementById("checkoutModal");
+    const orderSummary = document.getElementById("orderSummary");
+    const modalTotal = document.getElementById("modalTotal");
+    const orderForm = document.getElementById("orderForm");
+    const statusMessage = document.getElementById("statusMessage");
+
+    const categories = ["All", ...new Set(compounds.map(item => item.category))];
+    let activeCategory = "All";
+
+    function formatPrice(price) {
+      return price === null ? "Price pending" : `C$${price}`;
+    }
+
+    function quantityOptions(selected, disabled) {
+      if (disabled) return `<option value="0">Unavailable</option>`;
+      let html = `<option value="0"${selected === 0 ? " selected" : ""}>0</option>`;
+      for (let i = 1; i <= 10; i++) {
+        html += `<option value="${i}"${selected === i ? " selected" : ""}>${i}</option>`;
+      }
+      return html;
+    }
+
+    function cardTemplate(item, index) {
+      const qty = state[index];
+      const lineTotal = item.price === null ? 0 : qty * item.price;
+      return `
+        <article class="compound">
+          <div class="compound-top">
+            <div>
+              <h3>${item.name}</h3>
+              <div class="dose">${item.size}</div>
+            </div>
+            <div class="price ${item.price === null ? "pending" : ""}">${formatPrice(item.price)}</div>
+          </div>
+          <span class="category">${item.category}</span>
+          <p>${item.description}</p>
+          <div class="diluent ${item.caution ? "caution" : ""}">
+            <strong>Working diluent note:</strong> ${item.diluent}
+          </div>
+          <div class="order-row">
+            <div class="qty-wrap">
+              <label for="qty-${index}">Quantity</label>
+              <select
+                class="qty-select"
+                id="qty-${index}"
+                data-index="${index}"
+                ${item.price === null ? "disabled" : ""}
+              >
+                ${quantityOptions(qty, item.price === null)}
+              </select>
+            </div>
+            <div class="line-total" id="line-${index}">
+              ${item.price === null ? "—" : `C$${lineTotal}`}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFilters() {
+      filtersWrap.innerHTML = categories.map(category => `
+        <button
+          class="filter ${category === activeCategory ? "active" : ""}"
+          type="button"
+          data-filter="${category}"
+        >${category}</button>
+      `).join("");
+
+      filtersWrap.querySelectorAll(".filter").forEach(button => {
+        button.addEventListener("click", () => {
+          activeCategory = button.dataset.filter;
+          renderFilters();
+          renderCatalogue();
+        });
+      });
+    }
+
+    function renderCatalogue() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const visible = compounds
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) => {
+          const matchesCategory = activeCategory === "All" || item.category === activeCategory;
+          const searchable = `${item.name} ${item.size} ${item.category} ${item.description} ${item.diluent}`.toLowerCase();
+          return matchesCategory && searchable.includes(query);
+        });
+
+      grid.innerHTML = visible.length
+        ? visible.map(({ item, index }) => cardTemplate(item, index)).join("")
+        : `<div class="empty">No compounds match your current search and filter.</div>`;
+
+      grid.querySelectorAll(".qty-select").forEach(select => {
+        select.addEventListener("change", event => {
+          const index = Number(event.target.dataset.index);
+          state[index] = Number(event.target.value);
+          const item = compounds[index];
+          const line = document.getElementById(`line-${index}`);
+          if (line && item.price !== null) {
+            line.textContent = `C$${state[index] * item.price}`;
+          }
+          updateTotals();
+        });
+      });
+    }
+
+    function selectedItems() {
+      return compounds
+        .map((item, index) => ({
+          ...item,
+          quantity: state[index],
+          lineTotal: item.price === null ? 0 : item.price * state[index]
+        }))
+        .filter(item => item.quantity > 0 && item.price !== null);
+    }
+
+    function updateTotals() {
+      const selected = selectedItems();
+      const units = selected.reduce((sum, item) => sum + item.quantity, 0);
+      const products = selected.length;
+      const total = selected.reduce((sum, item) => sum + item.lineTotal, 0);
+
+      document.getElementById("cartUnits").textContent = units;
+      document.getElementById("cartProducts").textContent = products;
+      document.getElementById("cartTotal").textContent = `C$${total}`;
+      document.getElementById("headerCartCount").textContent = units;
+      document.getElementById("headerCartTotal").textContent = `C$${total}`;
+    }
+
+    function buildOrderSummary() {
+      const selected = selectedItems();
+      const total = selected.reduce((sum, item) => sum + item.lineTotal, 0);
+
+      orderSummary.innerHTML = selected.length
+        ? selected.map(item => `
+            <div class="summary-line">
+              <div>
+                <strong>${item.name}</strong>
+                <span> — ${item.size}</span>
+              </div>
+              <strong>× ${item.quantity}</strong>
+              <strong class="summary-price">C$${item.lineTotal}</strong>
+            </div>
+          `).join("")
+        : `<div class="empty">No products selected.</div>`;
+
+      modalTotal.textContent = `C$${total}`;
+      return { selected, total };
+    }
+
+    function openCheckout() {
+      const { selected } = buildOrderSummary();
+      if (!selected.length) {
+        alert("Select at least one priced product before checking out.");
+        return;
+      }
+      statusMessage.style.display = "none";
+      checkoutModal.classList.add("open");
+      document.body.classList.add("modal-open");
+      setTimeout(() => document.getElementById("customerName").focus(), 50);
+    }
+
+    function closeCheckout() {
+      checkoutModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    function createOrderText(includeCustomer = true) {
+      const { selected, total } = buildOrderSummary();
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const email = document.getElementById("customerEmail").value.trim();
+      const notes = document.getElementById("customerNotes").value.trim();
+
+      const lines = [
+        "DAFORGE BIOHACKING — ORDER REQUEST",
+        "",
+        ...(includeCustomer ? [
+          `Name: ${name}`,
+          `Phone: ${phone}`,
+          `Email: ${email}`,
+          notes ? `Notes: ${notes}` : "Notes: —",
+          ""
+        ] : []),
+        "ORDER:",
+        ...selected.map(item => `${item.name} ${item.size} — Qty ${item.quantity} — C$${item.lineTotal}`),
+        "",
+        `TOTAL: C$${total}`,
+        "",
+        "Submitted from the DaForge Biohacking catalogue."
+      ];
+
+      return lines.join("\n");
+    }
+
+    async function copyOrderSummary() {
+      const text = createOrderText(false);
+      try {
+        await navigator.clipboard.writeText(text);
+        statusMessage.textContent = "Order summary copied to the clipboard.";
+        statusMessage.style.display = "block";
+      } catch (error) {
+        statusMessage.textContent = "Could not access the clipboard. Select and copy the order details manually.";
+        statusMessage.style.display = "block";
+      }
+    }
+
+    orderForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (!orderForm.reportValidity()) return;
+
+      const submitButton = orderForm.querySelector('button[type="submit"]');
+      const originalText = submitButton.textContent;
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending…";
+      statusMessage.style.display = "none";
+
+      try {
+        const selected = selectedItems().map(item => ({
+          name: item.name,
+          size: item.size,
+          quantity: item.quantity
+        }));
+
+        const payload = {
+          customer: {
+            name: document.getElementById("customerName").value.trim(),
+            phone: document.getElementById("customerPhone").value.trim(),
+            email: document.getElementById("customerEmail").value.trim(),
+            notes: document.getElementById("customerNotes").value.trim()
+          },
+          website: document.getElementById("website").value,
+          items: selected
+        };
+
+        const response = await fetch("/api/submit-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(result.error || "The order could not be sent.");
+        }
+
+        statusMessage.innerHTML =
+          `<strong>Order request sent.</strong><br>Reference: ${result.orderId || "Submitted"} · Total: C$${result.total}`;
+        statusMessage.style.display = "block";
+        orderForm.reset();
+      } catch (error) {
+        statusMessage.innerHTML =
+          `<strong>Unable to send the order.</strong><br>${error.message} You can still use “Copy Order Summary.”`;
+        statusMessage.style.display = "block";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+      }
+    });
+
+    document.getElementById("checkoutButton").addEventListener("click", openCheckout);
+    document.getElementById("headerCheckout").addEventListener("click", openCheckout);
+    document.getElementById("closeCheckout").addEventListener("click", closeCheckout);
+    document.getElementById("copyOrderButton").addEventListener("click", copyOrderSummary);
+
+    checkoutModal.addEventListener("click", event => {
+      if (event.target === checkoutModal) closeCheckout();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && checkoutModal.classList.contains("open")) closeCheckout();
+    });
+
+    searchInput.addEventListener("input", renderCatalogue);
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderFilters();
+    renderCatalogue();
+    updateTotals();
+  </script>
+</body>
+</html>
