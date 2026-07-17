@@ -1,0 +1,13 @@
+_worker.js
+wrangler.jsonc
+package.json
+package-lock.json
+bun.lock
+bun.lockb
+README.md
+README.txt
+.gitignore
+.assetsignore
+node_modules/
+.git/
+.wrangler/
